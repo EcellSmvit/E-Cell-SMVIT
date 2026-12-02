@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { isBootedNow, markBooted } from '../../lib/boot.js';
+import { isBootedNow, markBooted } from '../../lib/boot';
 import { eventConfig } from '../../data/eventData';
 
 const HARD_CAP_MS = 1500; // never block the page longer than this

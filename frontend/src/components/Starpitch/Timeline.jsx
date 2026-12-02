@@ -43,7 +43,7 @@ function SpineDot() {
   return (
     <span
       aria-hidden="true"
-      className="relative z-10 mx-auto hidden h-4 w-4 items-center justify-center rounded-full border border-white/30 bg-[#030305] text-[7px] text-violet-300 md:flex"
+      className="relative z-[1]0 mx-auto hidden h-4 w-4 items-center justify-center rounded-full border border-white/30 bg-[#030305] text-[7px] text-violet-300 md:flex"
     >
       &#10022;
     </span>
@@ -59,7 +59,7 @@ export default function Timeline() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#ffffff0a_0.7px,transparent_0.7px)] bg-size-[6px_6px]"
+        className="pointer-events-none absolute inset-0 -z-[1]0 bg-[radial-gradient(#ffffff0a_0.7px,transparent_0.7px)] bg-[length:6px_6px]"
       />
 
       <div className="mx-auto max-w-6xl">
@@ -113,7 +113,7 @@ export default function Timeline() {
                     <div className={`relative md:row-start-1 ${isLeft ? 'md:col-start-1 md:text-right' : 'md:col-start-3 md:text-left'}`}>
                       <span
                         aria-hidden="true"
-                        className={`absolute left-[7px] top-6 z-10 flex h-4 w-4 items-center justify-center rounded-full border border-white/30 bg-[#030305] text-[7px] text-violet-300 md:left-auto md:top-1/2 md:-translate-y-1/2 ${
+                        className={`absolute left-[7px] top-6 z-[1]0 flex h-4 w-4 items-center justify-center rounded-full border border-white/30 bg-[#030305] text-[7px] text-violet-300 md:left-auto md:top-1/2 md:-translate-y-1/2 ${
                           isLeft ? 'md:-right-[40px]' : 'md:-left-[40px]'
                         }`}
                       >

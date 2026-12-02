@@ -18,11 +18,11 @@ export default function FAQ() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-violet-500/10 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-[1]0 h-24 bg-gradient-to-b from-violet-500/10 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] bg-size-[24px_24px]"
+        className="pointer-events-none absolute inset-0 -z-[1]0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] bg-[length:24px_24px]"
       />
 
       <div className="mx-auto max-w-4xl">

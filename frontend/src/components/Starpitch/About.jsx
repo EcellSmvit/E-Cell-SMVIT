@@ -11,11 +11,11 @@ export default function About() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-[1]0 bg-[radial-gradient(#ffffff0c_0.8px,transparent_0.8px)] bg-[length:24px_24px]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#ffffff0c_0.8px,transparent_0.8px)] bg-[length:24px_24px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-36 top-8 -z-[1]0 h-[520px] w-[520px] rounded-full border border-white/[0.06] sm:right-[-100px] sm:top-[-80px] sm:h-[680px] sm:w-[680px]"
+        className="pointer-events-none absolute -right-36 top-8 -z-10 h-[520px] w-[520px] rounded-full border border-white/[0.06] sm:right-[-100px] sm:top-[-80px] sm:h-[680px] sm:w-[680px]"
       >
         <div className="absolute inset-10 rounded-full border border-dashed border-white/[0.06]" />
         <div className="absolute inset-24 rounded-full border border-white/[0.05]" />

@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import Galaxy from './Galaxy.jsx';
 import StarField from './StarField.jsx';
-import { useBooted } from '../../lib/boot.js';
+import { useBooted } from '../../lib/boot';
 
 // Galaxy (ported from the Stockroom app) is a WebGL2 shader. Where WebGL2 is unavailable
 // (old GPU, remote desktop, blocked by policy) it renders nothing, so fall back to the

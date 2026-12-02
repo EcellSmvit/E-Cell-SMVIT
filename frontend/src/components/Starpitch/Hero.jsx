@@ -136,7 +136,7 @@ export default function Hero() {
       </div>
 
       {/* The disc + content stack */}
-      <div className="relative z-[1]0 max-w-5xl mx-auto flex items-center justify-center min-h-[36.25rem] w-full">
+      <div className="relative z-10 max-w-5xl mx-auto flex items-center justify-center min-h-[36.25rem] w-full">
 
         <div className="absolute w-[22.5rem] h-[22.5rem] sm:w-[31.25rem] sm:h-[31.25rem] md:w-[36.25rem] md:h-[36.25rem] rounded-full flex items-center justify-center z-0">
           <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_30%,#14122a,#07070d_70%)] ring-1 ring-violet-400/30 shadow-[0_0_90px_rgba(139,92,246,0.35),0_25px_80px_rgba(0,0,0,0.6)] overflow-hidden">
@@ -177,7 +177,7 @@ export default function Hero() {
           </svg>
         </div>
 
-        <div className="relative z-[1]0 text-center flex flex-col items-center">
+        <div className="relative z-10 text-center flex flex-col items-center">
 
           {/* Eyebrow */}
           <motion.p

@@ -62,7 +62,7 @@ export default function Preloader() {
           key="preloader"
           role="status"
           aria-label={`${eventConfig.ui.preloader.label} ${eventConfig.name}`}
-          className="fixed inset-0 z-[1]00 flex items-center justify-center bg-[#030305]"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#030305]"
           initial={{ clipPath: 'circle(150% at 50% 50%)' }}
           exit={{
             // Iris: the cover shrinks to nothing, revealing the hero beneath.

@@ -62,7 +62,7 @@ export default function Preloader() {
           key="preloader"
           role="status"
           aria-label={`${eventConfig.ui.preloader.label} ${eventConfig.name}`}
-          className="fixed inset-0 z-100 flex items-center justify-center bg-[#030305]"
+          className="fixed inset-0 z-[1]00 flex items-center justify-center bg-[#030305]"
           initial={{ clipPath: 'circle(150% at 50% 50%)' }}
           exit={{
             // Iris: the cover shrinks to nothing, revealing the hero beneath.
@@ -70,7 +70,7 @@ export default function Preloader() {
             transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] },
           }}
         >
-          <div className="absolute inset-0 bg-[radial-gradient(#ffffff10_1px,transparent_1px)] bg-size-[24px_24px]" />
+          <div className="absolute inset-0 bg-[radial-gradient(#ffffff10_1px,transparent_1px)] bg-[length:24px_24px]" />
 
           <div className="relative flex flex-col items-center">
             {/* Orbit ring + star */}

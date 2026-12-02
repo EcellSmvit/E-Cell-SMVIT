@@ -1,4 +1,5 @@
 import React from 'react';
+import '../components/Starpitch/Galaxy.css';
 import Navbar from '../components/Starpitch/Navbar';
 import Preloader from '../components/Starpitch/Preloader';
 import SpaceBackdrop from '../components/Starpitch/SpaceBackdrop';

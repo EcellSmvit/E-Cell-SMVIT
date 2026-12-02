@@ -145,7 +145,7 @@ export default function Navbar() {
             type="button"
             aria-label="Close navigation menu"
             tabIndex={-1}
-            className="fixed inset-0 top-[var(--nav-h)] -z-[1]0 cursor-default bg-black/40 md:hidden"
+            className="fixed inset-0 top-[var(--nav-h)] -z-10 cursor-default bg-black/40 md:hidden"
             onClick={() => setIsMenuOpen(false)}
           />
           <div

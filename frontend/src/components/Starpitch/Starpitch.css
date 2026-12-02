@@ -8,16 +8,16 @@
 /* Reference hero uses a few non-default Tailwind spacing tokens. */
 .starpitch-reference .w-170 { width: 42.5rem; }
 .starpitch-reference .h-170 { height: 42.5rem; }
-.starpitch-reference .sm\\:w-215 { width: 53.75rem; }
-.starpitch-reference .sm\\:h-215 { height: 53.75rem; }
+@media (min-width: 640px) { .starpitch-reference .sm\\:w-215 { width: 53.75rem; }
+.starpitch-reference .sm\\:h-215 { height: 53.75rem; } }
 .starpitch-reference .w-240 { width: 60rem; }
 .starpitch-reference .h-240 { height: 60rem; }
 .starpitch-reference .w-90 { width: 22.5rem; }
 .starpitch-reference .h-90 { height: 22.5rem; }
-.starpitch-reference .sm\\:w-125 { width: 31.25rem; }
-.starpitch-reference .sm\\:h-125 { height: 31.25rem; }
-.starpitch-reference .md\\:w-145 { width: 36.25rem; }
-.starpitch-reference .md\\:h-145 { height: 36.25rem; }
+@media (min-width: 640px) { .starpitch-reference .sm\\:w-125 { width: 31.25rem; }
+.starpitch-reference .sm\\:h-125 { height: 31.25rem; } }
+@media (min-width: 768px) { .starpitch-reference .md\\:w-145 { width: 36.25rem; }
+.starpitch-reference .md\\:h-145 { height: 36.25rem; } }
 .starpitch-reference .min-h-145 { min-height: 36.25rem; }
 
 .starpitch-reference .beam {

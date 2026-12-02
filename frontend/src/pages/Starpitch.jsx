@@ -17,7 +17,7 @@ import Footer from '../components/Starpitch/Footer';
 
 export default function App() {
   return (
-    <div className="bg-[#030305] min-h-screen text-white font-sans selection:bg-violet-500 selection:text-white antialiased">
+    <div className="starpitch-reference bg-[#030305] min-h-screen text-white font-sans selection:bg-violet-500 selection:text-white antialiased">
       <SpaceBackdrop />
       <Preloader />
       <Cursor />

@@ -10,7 +10,7 @@ import MarketMayhem from '../components/Starpitch/MarketMayhem';
 import Judging from '../components/Starpitch/Judging';
 import Timeline from '../components/Starpitch/Timeline';
 import Experience from '../components/Starpitch/Experience';
-import FAQ from '../components/Starpitch/FAQ';
+import FAQ from '../components/Starpitch/Faq';
 import Footer from '../components/Starpitch/Footer';
 
 export default function App() {

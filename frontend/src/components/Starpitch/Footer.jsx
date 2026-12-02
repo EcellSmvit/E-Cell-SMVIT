@@ -1,68 +1,47 @@
 import React from 'react';
-import { Phone,Mail,Instagram,Linkedin } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { eventConfig } from '../../data/eventData';
 
-function Footer() {
+export default function Footer() {
   return (
-    <footer id='contact'
-      className="w-[100vw] min-h-[50vh] flex flex-col items-center justify-center relative z-10 pointer-events-none"
-      style={{
-        background: 'rgba(255, 255, 255, 0.15)',
-        boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
-        backdropFilter: 'blur(10px)',
-        WebkitBackdropFilter: 'blur(10px)',
-        // borderRadius: '20px',
-        border: '1px solid rgba(255, 255, 255, 0.18)'
-      }}
-    >
-      <div className="w-full max-w-5xl flex flex-col md:flex-row items-center justify-between gap-8 px-6 pt-8 pb-2">
-        <div className="flex flex-col items-start gap-2 text-white pointer-events-auto">
-          <div className="font-bold text-lg mb-2">CONTACT US</div>
-          <div className="flex items-center gap-2 text-sm">
-          <Phone />
-            <span>+91 7338620007</span>
-            <span className="mx-1">/</span>
-            <span>+91 7903897660</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm">
-            <Mail/>
-            <span>ecellsmvit@gmail.com</span>
-          </div>
-        </div>
-        
-        <div className="flex flex-col items-center gap-2 pointer-events-auto py-2">
-          <div className="flex items-center gap-4">
-            <img
-              src="https://ik.imagekit.io/es6xialea/ecellwhite.png?updatedAt=1755296937326"
-              alt="ecell logo"
-              className="h-16 object-contain"
-              style={{filter: 'drop-shadow(0 1px 0.5px #0009)'}}
-            />
-            <img
-              src="https://iic.mic.gov.in/assets/assets/images/iiclogo.png"
-              alt="college logo"
-              className="h-16 object-contain bg-white p-2 rounded-xl"
-            />
-          </div>
-          <h1 className='text-white text-4xl'
-          style={{ fontFamily: "'Modak', cursive" }}
-          >Starpitch 3.0</h1>
-          <div className="text-xs text-white/80 mt-2">© 2024 E-CELL SMVIT - All rights reserved</div>
-        </div>
-      </div>
-      <div className="border-t border-pink-300 w-full max-w-5xl my-4"></div>
-      <div className="flex gap-6 items-center justify-center pointer-events-auto mb-4">
-        <a href="https://www.instagram.com/ecell_smvit/" target="_blank" rel="noopener noreferrer">
-          <Instagram color="white" />
+    <footer className="relative isolate overflow-hidden border-t border-white/10 bg-[#030305] px-6 py-10 text-white/65 sm:py-12">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] bg-size-[24px_24px]"
+      />
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 md:flex-row">
+        <a href="#top" className="flex items-center gap-3 text-inherit no-underline">
+          <img
+            src={eventConfig.organizer.logo}
+            alt={eventConfig.organizer.name}
+            className="h-8 w-auto invert contrast-200"
+          />
+          <span aria-hidden="true" className="h-5 w-px bg-white/20" />
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/75">
+            {eventConfig.organizer.short}
+          </span>
         </a>
-        <a href="https://www.linkedin.com/company/e-cell-sirmvit/posts/?feedView=all" target="_blank" rel="noopener noreferrer">
-          <Linkedin color="white" />
-        </a>
-      </div>
-      <div className="text-xs text-white/80 mb-3 pointer-events-auto">
-        E-CELL SMVIT – Where aspiration meets opportunity
+
+        <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 font-mono text-[10px] uppercase tracking-[0.16em] sm:text-xs">
+          <a href="#about" className="transition-colors hover:text-violet-300">{eventConfig.ui.nav.about}</a>
+          <a href="#starpitch" className="transition-colors hover:text-violet-300">{eventConfig.sections.starpitch.nav}</a>
+          <a href="#market-mayhem" className="transition-colors hover:text-violet-300">{eventConfig.sections.marketMayhem.nav}</a>
+          <a href="#timeline" className="transition-colors hover:text-violet-300">{eventConfig.sections.timeline.navFooter}</a>
+          <a href="#faq" className="transition-colors hover:text-violet-300">{eventConfig.ui.nav.faq}</a>
+          <a
+            href={eventConfig.unstopUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-violet-300 transition-colors hover:text-violet-200"
+          >
+            {eventConfig.cta.footer} <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+          </a>
+        </nav>
+
+        <p className="text-center font-mono text-[9px] uppercase tracking-[0.14em] text-white/45 md:text-right">
+          &copy; {eventConfig.eventDate.iso.slice(0, 4)} {eventConfig.name} &middot; {eventConfig.footer.credit}
+        </p>
       </div>
     </footer>
   );
 }
-
-export default Footer;

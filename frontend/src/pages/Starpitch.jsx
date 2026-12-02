@@ -1,16 +1,36 @@
+import React from 'react';
+import Navbar from '../components/Starpitch/Navbar';
+import Preloader from '../components/Starpitch/Preloader';
+import SpaceBackdrop from '../components/Starpitch/SpaceBackdrop';
+import Cursor from '../components/Starpitch/Cursor';
+import Hero from '../components/Starpitch/Hero';
+import About from '../components/Starpitch/About';
+import StarPitch from '../components/Starpitch/StarPitch';
+import MarketMayhem from '../components/Starpitch/MarketMayhem';
+import Judging from '../components/Starpitch/Judging';
+import Timeline from '../components/Starpitch/Timeline';
+import Experience from '../components/Starpitch/Experience';
+import FAQ from '../components/Starpitch/FAQ';
+import Footer from '../components/Starpitch/Footer';
 
-import Date from '@/components/Starpitch/Date';
-import Landingpage from '@/components/Starpitch/LandingPage';
-import Navbar from '@/components/Starpitch/Navbar';
-import Prizepool from '@/components/Starpitch/Prizepool';
-import Sponser from '@/components/Starpitch/Sponser';
-
-
-export default function StarPitch() {
+export default function App() {
   return (
-    <div>
-      <Navbar/>
-      <Landingpage/>
+    <div className="bg-[#030305] min-h-screen text-white font-sans selection:bg-violet-500 selection:text-white antialiased">
+      <SpaceBackdrop />
+      <Preloader />
+      <Cursor />
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <StarPitch />
+        <MarketMayhem />
+        <Judging />
+        <Timeline />
+        <Experience />
+        <FAQ />
+      </main>
+      <Footer />
     </div>
   );
 }

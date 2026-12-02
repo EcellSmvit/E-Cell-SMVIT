@@ -1,72 +1,111 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
+import { eventConfig } from '../../data/eventData';
 
-const questions = [
-  {
-    q: "What is StarPitch 3.0?",
-    a: "StarPitch 3.0 is a business pitching competition where teams showcase their innovative ideas to a panel of judges and stand a chance to win exciting prizes."
-  },
-  {
-    q: "Who can participate?",
-    a: "The event is open to all undergraduate students from any faculty or discipline."
-  },
-  {
-    q: "How do I register?",
-    a: "You can register through the Registration section of this website. Click on 'Registration' in the navigation bar and follow the instructions."
-  },
-  {
-    q: "Is there a registration fee?",
-    a: "No, participation in StarPitch 3.0 is completely free."
-  },
-  {
-    q: "Can I participate as an individual?",
-    a: "You must form a team of 2 to 4 participants to enter the competition."
-  },
-  {
-    q: "What are the prizes?",
-    a: "Exciting prizes and certificates await the winning teams."
-  }
-];
+export default function FAQ() {
+  const [openIdx, setOpenIdx] = useState(null);
 
-function Faq() {
-  const [openIndex, setOpenIndex] = useState(null);
-
-  const toggleIndex = (idx) => {
-    setOpenIndex(openIndex === idx ? null : idx);
+  const toggleFAQ = (index) => {
+    setOpenIdx(openIdx === index ? null : index);
   };
 
   return (
-    <div className="w-[100vw] h-[100vh] flex flex-col items-center justify-center gap-8 relative z-10 pointer-events-none px-6">
-      <h1 className="font-black text-4xl md:text-5xl text-white pointer-events-auto mb-3">FAQ</h1>
-      <div className="w-full max-w-4xl flex flex-col gap-4 pointer-events-auto">
-        {questions.map((item, idx) => (
-          <div
-            key={idx}
-            className="bg-white/10 backdrop-blur-lg rounded-xl shadow-lg border border-white/20"
+    <section
+      id="faq"
+      aria-labelledby="faq-title"
+      className="relative isolate overflow-hidden bg-[#030305] px-6 py-24 text-white sm:py-32"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-violet-500/10 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] bg-size-[24px_24px]"
+      />
+
+      <div className="mx-auto max-w-4xl">
+        <motion.header
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55 }}
+          className="mb-12 sm:mb-16"
+        >
+          <h2
+            id="faq-title"
+            className="text-4xl font-bold tracking-tight text-white uppercase sm:text-5xl lg:text-6xl"
+            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
           >
-            <button
-              className="w-full text-left flex justify-between items-center px-8 py-4 text-lg text-white font-semibold focus:outline-none"
-              onClick={() => toggleIndex(idx)}
-            >
-              <span>{item.q}</span>
-              <svg
-                className={`w-5 h-5 ml-2 transform transition-transform duration-200 ${openIndex === idx ? "rotate-180" : ""}`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+            {eventConfig.sections.faq.title}
+          </h2>
+          <p className="mt-4 max-w-xl text-sm leading-6 text-white/60 sm:text-base">
+            {eventConfig.sections.faq.subtitle}
+          </p>
+        </motion.header>
+
+        <div className="border-t border-white/20">
+          {eventConfig.faqs.map((faq, idx) => {
+            const isOpen = openIdx === idx;
+            const answerId = `faq-answer-${idx}`;
+            const questionId = `faq-question-${idx}`;
+
+            return (
+              <motion.article
+                key={faq.q}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                className="border-b border-white/20"
               >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            {openIndex === idx && (
-              <div className="px-8 pb-4 text-white text-base transition-all duration-300">
-                {item.a}
-              </div>
-            )}
-          </div>
-        ))}
+                <button
+                  type="button"
+                  id={questionId}
+                  aria-expanded={isOpen}
+                  aria-controls={answerId}
+                  onClick={() => toggleFAQ(idx)}
+                  className="group flex w-full items-center gap-5 py-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400 focus-visible:outline-offset-4 sm:py-7"
+                >
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-violet-400/80">
+                    0{idx + 1}
+                  </span>
+                  <span className="flex-1 text-base font-medium leading-6 text-white transition-colors group-hover:text-violet-200 sm:text-lg">
+                    {faq.q}
+                  </span>
+                  <motion.span
+                    animate={{ rotate: isOpen ? 180 : 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="text-violet-400"
+                  >
+                    <ChevronDown aria-hidden="true" className="h-5 w-5" />
+                  </motion.span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={answerId}
+                      role="region"
+                      aria-labelledby={questionId}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: 'easeInOut' }}
+                      className="overflow-hidden"
+                    >
+                      <p className="pb-6 pl-10 pr-8 text-sm leading-7 text-white/65 sm:pb-7 sm:pl-12 sm:text-base">
+                        {faq.a}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.article>
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
-
-export default Faq

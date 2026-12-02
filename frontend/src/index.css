@@ -135,3 +135,78 @@ html, body {
 .animate-background-float-reverse {
   animation: background-float-reverse 15s ease-in-out infinite;
 }
+
+
+
+/* Fixed navbar is ~70px: keep anchored sections from hiding under it. */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+/* Sections are transparent so the fixed StarField canvas (z-0, first in the DOM) shows through.
+   Unlayered CSS beats Tailwind's layered utilities, so no !important is needed. */
+section[id]:not(#top),
+footer {
+  background-color: transparent;
+}
+
+/* Hero (#top) stays opaque and paints over the fixed starfield, so the first page is unchanged.
+   Feather the seam so stars fade in below it instead of starting on a hard line. */
+#about::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 160px;
+  background: linear-gradient(to bottom, #030305, transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Soft dark backing so paragraphs stay readable over stars (feathered, no visible box). */
+.para-scrim {
+  background: rgba(3, 3, 5, 0.6);
+  box-shadow: 0 0 36px 28px rgba(3, 3, 5, 0.6);
+  border-radius: 12px;
+}
+
+/* Fine grain noise, now on a near-black page (poster theme: black + violet/blue light) */
+body {
+  background-color: #030305;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  color: #F3F1FB;
+}
+
+/* Tactical Cut-Corner Editorial Button (shape only, theme-neutral) */
+.chamfer-btn {
+  clip-path: polygon(
+    8px 0%, 100% 0%,
+    100% calc(100% - 8px), calc(100% - 8px) 100%,
+    0% 100%, 0% 8px
+  );
+}
+
+/* Hero spotlight rig: violet/blue beams fanning up from the subject, like the poster key art. */
+.beam {
+  position: absolute;
+  bottom: -8%;
+  left: 50%;
+  width: 15vmax;
+  height: 120vmax;
+  filter: blur(4px);
+  opacity: 0.9;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.beam-1 { transform: translateX(-50%) rotate(-40deg); background: linear-gradient(to top, transparent 0%, rgba(59,130,246,0.7) 35%, rgba(59,130,246,0.15) 75%, transparent 100%); }
+.beam-2 { transform: translateX(-50%) rotate(-24deg); background: linear-gradient(to top, transparent 0%, rgba(139,92,246,0.55) 42%, transparent 100%); }
+.beam-3 { transform: translateX(-50%) rotate(24deg);  background: linear-gradient(to top, transparent 0%, rgba(139,92,246,0.5) 42%, transparent 100%); }
+.beam-4 { transform: translateX(-50%) rotate(40deg);  background: linear-gradient(to top, transparent 0%, rgba(59,130,246,0.55) 40%, transparent 100%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .beam-1 { animation: beamSweepL 15s ease-in-out infinite alternate; }
+  .beam-2 { animation: beamSweepL 18s ease-in-out infinite alternate-reverse; }
+  .beam-3 { animation: beamSweepR 16s ease-in-out infinite alternate; }
+  .beam-4 { animation: beamSweepR 19s ease-in-out infinite alternate-reverse; }
+}
+@keyframes beamSweepL { from { transform: translateX(-50%) rotate(-46deg); } to { transform: translateX(-50%) rotate(-20deg); } }
+@keyframes beamSweepR { from { transform: translateX(-50%) rotate(20deg);  } to { transform: translateX(-50%) rotate(46deg);  } }

@@ -1,25 +1,44 @@
-/* StarPitch 4.0 reference-only styles. Scoped to this page so the rest of E-Cell is untouched. */
+@import url('https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* StarPitch 4.0 reference page styles. Scoped so the rest of E-Cell is unaffected. */
 .starpitch-reference {
   --sp-bg: #030305;
+  min-height: 100vh;
   background: var(--sp-bg);
   color: #f3f1fb;
 }
 
-/* Reference hero uses a few non-default Tailwind spacing tokens. */
-.starpitch-reference .w-170 { width: 42.5rem; }
-.starpitch-reference .h-170 { height: 42.5rem; }
-@media (min-width: 640px) { .starpitch-reference .sm\\:w-215 { width: 53.75rem; }
-.starpitch-reference .sm\\:h-215 { height: 53.75rem; } }
-.starpitch-reference .w-240 { width: 60rem; }
-.starpitch-reference .h-240 { height: 60rem; }
-.starpitch-reference .w-90 { width: 22.5rem; }
-.starpitch-reference .h-90 { height: 22.5rem; }
-@media (min-width: 640px) { .starpitch-reference .sm\\:w-125 { width: 31.25rem; }
-.starpitch-reference .sm\\:h-125 { height: 31.25rem; } }
-@media (min-width: 768px) { .starpitch-reference .md\\:w-145 { width: 36.25rem; }
-.starpitch-reference .md\\:h-145 { height: 36.25rem; } }
-.starpitch-reference .min-h-145 { min-height: 36.25rem; }
+/* Match the reference page's fixed starfield backdrop and readable section surfaces. */
+.starpitch-reference section[id] {
+  scroll-margin-top: 72px;
+}
+.starpitch-reference section[id]:not(#top),
+.starpitch-reference footer {
+  background-color: transparent;
+}
+.starpitch-reference #about::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 160px;
+  background: linear-gradient(to bottom, #030305, transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+.starpitch-reference .para-scrim {
+  background: rgba(3, 3, 5, 0.6);
+  box-shadow: 0 0 36px 28px rgba(3, 3, 5, 0.6);
+  border-radius: 12px;
+}
+.starpitch-reference .chamfer-btn {
+  clip-path: polygon(
+    8px 0%, 100% 0%,
+    100% calc(100% - 8px), calc(100% - 8px) 100%,
+    0% 100%, 0% 8px
+  );
+}
 
+/* Hero spotlight beams from the reference design. */
 .starpitch-reference .beam {
   position: absolute;
   bottom: -8%;
@@ -27,39 +46,40 @@
   width: 15vmax;
   height: 120vmax;
   filter: blur(4px);
-  opacity: .9;
+  opacity: 0.9;
   mix-blend-mode: screen;
   pointer-events: none;
 }
-.starpitch-reference .beam-1 { transform: translateX(-50%) rotate(-40deg); background: linear-gradient(to top, transparent, rgba(59,130,246,.7) 35%, rgba(59,130,246,.15) 75%, transparent); }
-.starpitch-reference .beam-2 { transform: translateX(-50%) rotate(-24deg); background: linear-gradient(to top, transparent, rgba(139,92,246,.55) 42%, transparent); }
-.starpitch-reference .beam-3 { transform: translateX(-50%) rotate(24deg); background: linear-gradient(to top, transparent, rgba(139,92,246,.5) 42%, transparent); }
-.starpitch-reference .beam-4 { transform: translateX(-50%) rotate(40deg); background: linear-gradient(to top, transparent, rgba(59,130,246,.55) 40%, transparent); }
+.starpitch-reference .beam-1 {
+  transform: translateX(-50%) rotate(-40deg);
+  background: linear-gradient(to top, transparent 0%, rgba(59,130,246,0.7) 35%, rgba(59,130,246,0.15) 75%, transparent 100%);
+}
+.starpitch-reference .beam-2 {
+  transform: translateX(-50%) rotate(-24deg);
+  background: linear-gradient(to top, transparent 0%, rgba(139,92,246,0.55) 42%, transparent 100%);
+}
+.starpitch-reference .beam-3 {
+  transform: translateX(-50%) rotate(24deg);
+  background: linear-gradient(to top, transparent 0%, rgba(139,92,246,0.5) 42%, transparent 100%);
+}
+.starpitch-reference .beam-4 {
+  transform: translateX(-50%) rotate(40deg);
+  background: linear-gradient(to top, transparent 0%, rgba(59,130,246,0.55) 40%, transparent 100%);
+}
 @media (prefers-reduced-motion: no-preference) {
   .starpitch-reference .beam-1 { animation: spBeamSweepL 15s ease-in-out infinite alternate; }
   .starpitch-reference .beam-2 { animation: spBeamSweepL 18s ease-in-out infinite alternate-reverse; }
   .starpitch-reference .beam-3 { animation: spBeamSweepR 16s ease-in-out infinite alternate; }
   .starpitch-reference .beam-4 { animation: spBeamSweepR 19s ease-in-out infinite alternate-reverse; }
 }
-@keyframes spBeamSweepL { from { transform: translateX(-50%) rotate(-46deg); } to { transform: translateX(-50%) rotate(-20deg); } }
-@keyframes spBeamSweepR { from { transform: translateX(-50%) rotate(20deg); } to { transform: translateX(-50%) rotate(46deg); } }
+@keyframes spBeamSweepL {
+  from { transform: translateX(-50%) rotate(-46deg); }
+  to { transform: translateX(-50%) rotate(-20deg); }
+}
+@keyframes spBeamSweepR {
+  from { transform: translateX(-50%) rotate(20deg); }
+  to { transform: translateX(-50%) rotate(46deg); }
+}
 
-.starpitch-reference .para-scrim {
-  background: rgba(3,3,5,.6);
-  box-shadow: 0 0 36px 28px rgba(3,3,5,.6);
-  border-radius: 12px;
-}
-.starpitch-reference .chamfer-btn {
-  clip-path: polygon(8px 0%,100% 0%,100% calc(100% - 8px),calc(100% - 8px) 100%,0% 100%,0% 8px);
-}
-.starpitch-reference section[id] { scroll-margin-top: 72px; }
-.starpitch-reference section[id]:not(#top), .starpitch-reference footer { background-color: transparent; }
-.starpitch-reference #about::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 160px;
-  background: linear-gradient(to bottom,#030305,transparent);
-  pointer-events: none;
-  z-index: -1;
-}
+/* Tailwind 4-only arbitrary background-size utilities used in the reference are
+   converted in the components to Tailwind 3 arbitrary background-size classes. */

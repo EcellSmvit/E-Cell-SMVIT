@@ -17,7 +17,7 @@ export default function MarketMayhem() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#ffffff0c_0.8px,transparent_0.8px)] bg-size-[24px_24px]"
+        className="pointer-events-none absolute inset-0 -z-[1]0 bg-[radial-gradient(#ffffff0c_0.8px,transparent_0.8px)] bg-[length:24px_24px]"
       />
 
       <div className="mx-auto max-w-6xl">

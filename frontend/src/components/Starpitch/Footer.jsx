@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="relative isolate overflow-hidden border-t border-white/10 bg-[#030305] px-6 py-10 text-white/65 sm:py-12">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] bg-size-[24px_24px]"
+        className="pointer-events-none absolute inset-0 -z-[1]0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] bg-[length:24px_24px]"
       />
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 md:flex-row">
         <a href="#top" className="flex items-center gap-3 text-inherit no-underline">

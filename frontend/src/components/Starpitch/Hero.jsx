@@ -69,7 +69,7 @@ export default function Hero() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <section id="top" className="relative min-h-svh flex items-center justify-center bg-[#030305] text-white px-6 overflow-hidden pt-24 pb-16 select-none">
+    <section id="top" className="relative min-h-[100svh] flex items-center justify-center bg-[#030305] text-white px-6 overflow-hidden pt-24 pb-16 select-none">
 
       {/* Spotlight rig behind everything */}
       <motion.div
@@ -91,7 +91,7 @@ export default function Hero() {
       {/* Dot starfield */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(#ffffff14_1px,transparent_1px)] bg-size-[22px_22px]"
+        className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(#ffffff14_1px,transparent_1px)] bg-[length:22px_22px]"
         style={{ WebkitMaskImage: 'radial-gradient(ellipse at 50% 55%, #000 10%, transparent 75%)', maskImage: 'radial-gradient(ellipse at 50% 55%, #000 10%, transparent 75%)' }}
       />
 
@@ -100,7 +100,7 @@ export default function Hero() {
         aria-hidden="true"
         animate={{ rotate: 360 }}
         transition={{ duration: 180, repeat: Infinity, ease: 'linear' }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-170 h-170 sm:w-215 sm:h-215 rounded-full border border-white/25 border-dashed pointer-events-none flex items-center justify-center z-0"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[42.5rem] h-[42.5rem] sm:w-[53.75rem] sm:h-[53.75rem] rounded-full border border-white/25 border-dashed pointer-events-none flex items-center justify-center z-0"
       >
         <span className="absolute -top-2 text-[9px] font-mono tracking-widest text-white/55 px-2">000&deg; NOR</span>
         <span className="absolute -bottom-2 text-[9px] font-mono tracking-widest text-white/55 px-2">180&deg; SOU</span>
@@ -112,12 +112,12 @@ export default function Hero() {
         aria-hidden="true"
         animate={{ rotate: -360 }}
         transition={{ duration: 70, repeat: Infinity, ease: 'linear' }}
-        className="pointer-events-none absolute top-1/2 left-1/2 z-1 h-170 w-170 -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-215 sm:w-215"
+        className="pointer-events-none absolute top-1/2 left-1/2 z-[1] h-[42.5rem] w-[42.5rem] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[53.75rem] sm:w-[53.75rem]"
       >
         <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 text-2xl text-violet-300 drop-shadow-[0_0_14px_rgba(167,139,250,0.9)]">&#10022;</span>
       </motion.div>
 
-      <div aria-hidden="true" className="absolute w-240 h-240 rounded-full border border-white/10 pointer-events-none hidden md:block" />
+      <div aria-hidden="true" className="absolute w-[60rem] h-[60rem] rounded-full border border-white/10 pointer-events-none hidden md:block" />
 
       {/* Coordinates + event date, as on the previous layout */}
       <div className="absolute top-24 left-10 text-[11px] font-mono tracking-[0.3em] text-white/50 uppercase hidden md:flex items-center gap-1.5 z-20">
@@ -136,11 +136,11 @@ export default function Hero() {
       </div>
 
       {/* The disc + content stack */}
-      <div className="relative z-10 max-w-5xl mx-auto flex items-center justify-center min-h-145 w-full">
+      <div className="relative z-[1]0 max-w-5xl mx-auto flex items-center justify-center min-h-[36.25rem] w-full">
 
-        <div className="absolute w-90 h-90 sm:w-125 sm:h-125 md:w-145 md:h-145 rounded-full flex items-center justify-center z-0">
+        <div className="absolute w-[22.5rem] h-[22.5rem] sm:w-[31.25rem] sm:h-[31.25rem] md:w-[36.25rem] md:h-[36.25rem] rounded-full flex items-center justify-center z-0">
           <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_30%,#14122a,#07070d_70%)] ring-1 ring-violet-400/30 shadow-[0_0_90px_rgba(139,92,246,0.35),0_25px_80px_rgba(0,0,0,0.6)] overflow-hidden">
-            <div className="absolute inset-0 bg-[radial-gradient(#ffffff1c_1px,transparent_1px)] bg-size-[16px_16px]" />
+            <div className="absolute inset-0 bg-[radial-gradient(#ffffff1c_1px,transparent_1px)] bg-[length:16px_16px]" />
             <div className="w-full h-px bg-white/8 absolute top-1/2" />
             <div className="h-full w-px bg-white/8 absolute left-1/2" />
           </div>
@@ -177,7 +177,7 @@ export default function Hero() {
           </svg>
         </div>
 
-        <div className="relative z-10 text-center flex flex-col items-center">
+        <div className="relative z-[1]0 text-center flex flex-col items-center">
 
           {/* Eyebrow */}
           <motion.p
@@ -230,11 +230,11 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="hidden sm:flex items-center gap-3 mt-2 sm:mt-3"
           >
-            <div className="hidden sm:block h-px w-16 bg-linear-to-r from-transparent to-violet-300/60" />
+            <div className="hidden sm:block h-px w-16 bg-gradient-to-r from-transparent to-violet-300/60" />
             <span className="text-[10px] sm:text-xs font-mono tracking-[0.2em] sm:tracking-[0.35em] text-violet-200/80 uppercase font-semibold whitespace-nowrap">
               {eventConfig.heroKicker}
             </span>
-            <div className="hidden sm:block h-px w-16 bg-linear-to-l from-transparent to-violet-300/60" />
+            <div className="hidden sm:block h-px w-16 bg-gradient-to-l from-transparent to-violet-300/60" />
           </motion.div>
 
           <motion.p
